@@ -1,9 +1,9 @@
 {lib, inputs, ...}:
 {
   den.hosts."x86_64-linux".rose = {
-    class = "nyxos";
-    instantiate = inputs.nyxos.lib.nyxosSystem;   # your NyxOS builder's real name
-    intoAttr = [ "nixosConfigurations" "rose" ];
+    #class = "nyxos";
+    #instantiate = inputs.nyxos.lib.nyxosSystem;   # your NyxOS builder's real name
+    #intoAttr = [ "nixosConfigurations" "rose" ];
     users.devamh = {};
   };
 
