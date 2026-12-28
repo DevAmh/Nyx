@@ -25,4 +25,6 @@ in
       };
     }
   ];
+
+  boot.initrd.supportedFilesystems.btrfs.enable = true;
 }
