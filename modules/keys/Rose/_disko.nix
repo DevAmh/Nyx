@@ -28,8 +28,8 @@ in
       };
       */
 
-      "/".device = lib.mkForce "/dev/nvme0n1p2";
-      "/boot".device = lib.mkForce "/dev/nvme0n1p1";
+      "/".device = lib.mkForce "/dev/disk/by-uuid/0cb0dcb7-4800-4183-9d53-e5e0bfc80792";
+      "/boot".device = lib.mkForce "/dev/disk/by-uuid/FA62-B453";
     }
   ];
 
