@@ -16,6 +16,6 @@
   };
 
   outputs = inputs: with inputs;
-  flake-parts.lib.mkFlake {inherit inputs;};
+  flake-parts.lib.mkFlake {inherit inputs;}
   (nyxstuff.lib.import-dir ./modules);
 }
