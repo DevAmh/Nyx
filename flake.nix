@@ -17,6 +17,10 @@
     # Aspect-oriented, context-driven Nix configurations.
     import-tree.url = "github:denful/import-tree";
     den.url = "github:denful/den";
+
+    # disko declaritive disk partitioning
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs: with inputs;
