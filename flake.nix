@@ -1,0 +1,21 @@
+{
+  inputs = {
+    # nixpkgs repository containing packages and functions.
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    # nyxstuff collection of custom assets, scripts and pkgs.
+    nyxstuff.url = "git+https://tangled.org/devamh.tngl.sh/Nyxstuff";
+    nyxstuff.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Distributed framework for writing Nix Flakes.
+    flake-parts.url = "github:hercules-ci/flake-parts";
+
+    # Aspect-oriented, context-driven Nix configurations.
+    import-tree.url = "github:denful/import-tree";
+    den.url = "github:denful/den";
+  };
+
+  outputs = inputs: with inputs;
+  flake-parts.lib.mkFlake {inherit inputs;};
+  (nyxstuff.lib.import-dir ./modules);
+}
