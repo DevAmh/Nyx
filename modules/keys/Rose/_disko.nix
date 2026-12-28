@@ -1,20 +1,19 @@
-{lib, ...}:
-{
-  disko.devices.disk."RoseOS" = {
+{pkgs, self, ...}:
+let
+  devices.disk."RoseOS" = {
     device = "/dev/nvme0n1";
     type = "disk";
     content.type = "gpt";
 
-    # boot partition
-    content.partitions.esp = {
+    content.partitions.ESP = {
       type = "EF00";
-      size = "500M";
+      size = "1G";
       content.type = "filesystem";
       content.format = "vfat";
       content.mountpoint = "/boot";
+      content.mountOptions = [ "umask=0077" ];
     };
 
-    # system parition
     content.partitions.root = {
       size = "100%";
       content.type = "btrfs";
@@ -47,29 +46,43 @@
         "noatime"
       ];
     };
-
-    # swap partition // no need if ur using zram
-    #content.partitions.swap = {
-    #  size = "8G";
-    #  content.type = "swap";
-    #  content.resumeDevice = true;
-    #};
   };
 
+  devices.nodev = {
+    "/var/tmp" = {
+      fsType = "tmpfs";
+      mountOptions = [
+        "size=2G"
+        "mode=1777"
+        "noatime"
+        "nodev"
+        "nosuid"
+      ];
+    };
+    "/tmp" = {
+      fsType = "tmpfs";
+      mountOptions = [
+        "size=2G"
+        "mode=1777"
+        "noatime"
+        "nodev"
+        "nosuid"
+      ];
+    };
+  };
+
+  diskoConfig =
+    (self.inputs.nixpkgs.lib.nixosSystem {
+      system = pkgs.stdenv.hostPlatform.system;
+      modules = [
+        self.inputs.disko.nixosModules.disko
+        { disko.devices = devices; }
+      ];
+    }).config.disko.devices._config;
+in
+{  # Disko Disk management on other systems
+  # brtrfs currenty, looking into luks.
+  fileSystems = diskoConfig.fileSystems;
   boot.initrd.supportedFilesystems.btrfs.enable = true;
 
- # fileSystems."/".device = lib.mkForce "/dev/nvme0n1p2";
-  #fileSystems."/home".device = lib.mkForce "/dev/nvme0n1p2";
-  #fileSystems."/persist".device = lib.mkForce "/dev/nvme0n1p2";
-  #fileSystems."/nix".device = lib.mkForce "/dev/nvme0n1p2";
-  fileSystems."/nix".neededForBoot = true;
-  fileSystems."/persist".neededForBoot = true;
-  #fileSystems."/boot".device = lib.mkForce "/dev/nvme0n1p1";
-
-  #disko.imageBuilder.qemu = lib.mkForce null; # fix it one day
-  #
-  fileSystems."/" = {
-    device = "/dev/nvme0n1p2";
-    fsType = "tmpfs";
-  };
 }
