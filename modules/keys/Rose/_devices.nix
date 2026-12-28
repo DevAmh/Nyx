@@ -1,6 +1,6 @@
 {
   disk."RoseOS" = {
-    device = "/dev/nvme0n1";
+    device = "/dev/disk/by-id/nvme-WD_Blue_SN580_2TB_24152Y800430";
     type = "disk";
     content.type = "gpt";
 

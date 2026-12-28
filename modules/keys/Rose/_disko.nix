@@ -8,11 +8,10 @@ in
   fileSystems = lib.mkMerge [
     diskoFs
     {
-      "/".device = root;
-      "/home".device = root;
-      "/nix".device = root;
-      "/persist".device = root;
-      "/boot".device = lib.mkForce "/dev/nvme0n1p1";
+     # "/".device = root;
+      #"/nix".device = root;
+      #"/persist".device = root;
+      #"/boot".device = lib.mkForce "/dev/nvme0n1p1";
 
       "/nix".neededForBoot = true;
       "/persist".neededForBoot = true;
