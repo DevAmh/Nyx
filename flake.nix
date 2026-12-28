@@ -3,6 +3,10 @@
     # nixpkgs repository containing packages and functions.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # NyxOS a custom build OS based on NixOS, Slam and Finix;
+    nyxos.url = "git+https://tangled.org/devamh.tngl.sh/NyxOS";
+    nyxos.inputs.nixpkgs.follows = "nixpkgs";
+
     # nyxstuff collection of custom assets, scripts and pkgs.
     nyxstuff.url = "git+https://tangled.org/devamh.tngl.sh/Nyxstuff";
     nyxstuff.inputs.nixpkgs.follows = "nixpkgs";
