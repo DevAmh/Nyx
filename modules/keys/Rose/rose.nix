@@ -1,6 +1,9 @@
 {
   den.hosts = {
-    "x86_64-linux".rose.users.devamh = {};
+    "x86_64-linux".rose = {
+      class = "nyxos";
+      users.devamh = {};
+    };
   };
 
   den.aspects.rose = {
