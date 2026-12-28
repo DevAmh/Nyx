@@ -1,6 +1,5 @@
 { inputs, ... }:
 {
-  flake.loadedRose = true;
   den.hosts = {
     "x86_64-linux".rose = {
       class = "nyxos";
