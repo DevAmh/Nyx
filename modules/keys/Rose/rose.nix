@@ -15,6 +15,11 @@
       users.users.devamh = {
         initialPassword = "nixos sucks";
         shell = pkgs.alt.slam.fish;
+        group = "users";
+        extraGroups = [
+          "wheel"
+          "video"
+        ];
       };
     };
   };
