@@ -1,3 +1,4 @@
+{inputs, ...}:
 {
   imports = [
     (inputs.den.namespace "nyx" false)
