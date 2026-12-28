@@ -63,6 +63,7 @@
   #fileSystems."/persist".device = lib.mkForce "/dev/nvme0n1p2";
   #fileSystems."/nix".device = lib.mkForce "/dev/nvme0n1p2";
   fileSystems."/nix".neededForBoot = true;
+  fileSystems."/persist".neededForBoot = true;
   #fileSystems."/boot".device = lib.mkForce "/dev/nvme0n1p1";
 
   #disko.imageBuilder.qemu = lib.mkForce null; # fix it one day
