@@ -54,12 +54,4 @@
     #  content.resumeDevice = true;
     #};
   };
-
-  nodev."/" = {
-     fsType = "tmpfs";
-     mountOptions = [
-       "mode=0755"
-       "size=25%"
-     ];
-   };
 }
