@@ -4,7 +4,7 @@
     (inputs.den.namespace "nyx" false)
     inputs.den.flakeModule
     inputs.nyxstuff.den
-    inputs.disko.nixosModules.disko
+    #inputs.disko.nixosModules.disko
 
   ];
 
