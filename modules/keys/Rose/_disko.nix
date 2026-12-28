@@ -58,7 +58,7 @@
 
   boot.initrd.supportedFilesystems.btrfs.enable = true;
 
-  fileSystems."/".device = lib.mkForce "/dev/nvme0n1p2";
+ # fileSystems."/".device = lib.mkForce "/dev/nvme0n1p2";
   #fileSystems."/home".device = lib.mkForce "/dev/nvme0n1p2";
   #fileSystems."/persist".device = lib.mkForce "/dev/nvme0n1p2";
   #fileSystems."/nix".device = lib.mkForce "/dev/nvme0n1p2";
@@ -66,5 +66,9 @@
   #fileSystems."/boot".device = lib.mkForce "/dev/nvme0n1p1";
 
   #disko.imageBuilder.qemu = lib.mkForce null; # fix it one day
-
+  #
+  fileSystems."/" = {
+    device = "/dev/nvme0n1p2";
+    fsType = "tmpfs";
+  };
 }
