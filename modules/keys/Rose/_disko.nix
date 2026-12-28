@@ -65,5 +65,5 @@
   fileSystems."/nix".neededForBoot = true;
   fileSystems."/boot".device = lib.mkForce "/dev/nvme0n1p1";
 
-  disko.imageBuilder.qemu = null; # fix it one day
+  disko.imageBuilder.qemu = lib.mkForce null; # fix it one day
 }
