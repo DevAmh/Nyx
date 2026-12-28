@@ -5,7 +5,7 @@
   };
 
   den.aspects.rose = {
-    includes = [<nyx/test> <nyx/rose/disk>];
+    includes = [<nyx/test> <nyx/rose/disko>];
     nyxos = {pkgs, ...}: {
       users.users.devamh = {
         initialPassword = "nixos sucks";
