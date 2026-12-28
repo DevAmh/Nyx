@@ -28,8 +28,8 @@ in
       };
       */
 
-      fileSystems."/".device = lib.mkForce "/dev/nvme0n1p2";
-      fileSystems."/boot".device = lib.mkForce "/dev/nvme0n1p1";
+      "/".device = lib.mkForce "/dev/nvme0n1p2";
+      "/boot".device = lib.mkForce "/dev/nvme0n1p1";
     }
   ];
 
