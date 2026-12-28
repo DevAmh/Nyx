@@ -5,9 +5,8 @@
   };
 
   den.aspects.rose = {
-    includes = [<nyx/test>];
+    includes = [<nyx/test> <nyx/rose/disk>];
     nyxos = {pkgs, ...}: {
-      imports = [./_disko.nix];
       users.users.devamh = {
         initialPassword = "nixos sucks";
         shell = pkgs.alt.slam.fish;

@@ -1,5 +1,7 @@
-{pkgs, self, ...}:
-let
+{lib, self, ...}:
+{
+  nyx."rose".disko.nyxos = {pkgs, ...}:
+  let
   devices.disk."RoseOS" = {
     device = "/dev/nvme0n1";
     type = "disk";
@@ -84,5 +86,5 @@ in
   # brtrfs currenty, looking into luks.
   fileSystems = diskoConfig.fileSystems;
   boot.initrd.supportedFilesystems.btrfs.enable = true;
-
+};
 }
