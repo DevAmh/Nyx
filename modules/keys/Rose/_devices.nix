@@ -1,5 +1,5 @@
 {
-  disko.devices.disk."RoseOS" = {
+  disk."RoseOS" = {
     device = "/dev/nvme0n1";
     type = "disk";
     content.type = "gpt";
@@ -54,4 +54,12 @@
     #  content.resumeDevice = true;
     #};
   };
+
+  nodev."/" = {
+     fsType = "tmpfs";
+     mountOptions = [
+       "mode=0755"
+       "size=25%"
+     ];
+   };
 }
