@@ -1,6 +1,6 @@
 {
   nyx."system".environment.nyxos = {
-    enviroment.etc = {
+    environment.etc = {
 
 
       "fish/conf.d/slam-hints.fish".text = ''
